@@ -1,232 +1,461 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1er Séminaire National - Transport et Stockage des Hydrocarbures</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08233A">
+<meta name="description" content="1er Séminaire National — Transport, Stockage des Hydrocarbures, Hydrogène et Réhabilitation des pipelines. Hôtel Plaza, Boumerdès.">
+<title>1er Séminaire National — Hydrocarbures, Hydrogène &amp; Pipelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#08233A;
+    --panel:#0E3253;
+    --panel-light:#154065;
+    --paper:#FFFFFF;
+    --paper-dim:#D7E4ED;
+    --crude:#3D9BDB;
+    --crude-dark:#1672A8;
+    --h2-teal:#FFFFFF;
+    --h2-teal-dim:#EAF2F8;
+    --steel-line:#3A6486;
+    --white:#FFFFFF;
+    --danger-red:#E0613F;
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+    --font-display:'Oswald', sans-serif;
+    --font-body:'IBM Plex Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
 
-        .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            padding: 40px;
-            max-width: 600px;
-            width: 100%;
-            text-align: center;
-        }
+    --pad-x:24px;
+  }
 
-        h1 {
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 28px;
-        }
+  *{ margin:0; padding:0; box-sizing:border-box; }
 
-        .subtitle {
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 16px;
-        }
+  html{ background:#F4F8FB; }
 
-        .location {
-            background: #f0f4ff;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            color: #555;
-        }
+  body{
+    font-family:var(--font-body);
+    background:#F4F8FB;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
 
-        .location strong {
-            color: #667eea;
-        }
+  a{ color:inherit; }
 
-        .buttons-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
+  ::selection{ background:var(--crude); color:var(--white); }
 
-        @media (max-width: 480px) {
-            .buttons-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+  /* ================= HERO ================= */
 
-        .btn {
-            padding: 20px;
-            border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            color: white;
-            text-align: center;
-        }
+  .hero{
+    position:relative;
+    padding:64px var(--pad-x) 56px;
+    background:linear-gradient(135deg, var(--ink) 0%, var(--panel) 50%, var(--ink) 100%);
+    background-size:200% 200%;
+    overflow:hidden;
+  }
 
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
+  @keyframes drift-gradient{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+  }
 
-        .btn-location {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        }
+  @media (prefers-reduced-motion:no-preference){
+    .hero{ animation:drift-gradient 14s ease-in-out infinite; }
+  }
 
-        .btn-flyer {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        }
+  .eyebrow-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    position:relative;
+    z-index:2;
+  }
 
-        .btn-program {
-            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-        }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:var(--crude-dark);
+    color:var(--white);
+    font-family:var(--font-mono);
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    padding:7px 14px 7px 11px;
+    border-radius:3px;
+  }
 
-        .btn-contact {
-            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-        }
+  .eyebrow .dot{
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--white);
+    animation:pulse-dot 2s ease-in-out infinite;
+  }
 
-        .btn-icon {
-            font-size: 24px;
-        }
+  .ref-code{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    color:var(--paper-dim);
+    border:1px solid var(--steel-line);
+    padding:6px 10px;
+    border-radius:3px;
+  }
 
-        .btn-text {
-            font-size: 14px;
-        }
+  h1{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(30px, 8vw, 44px);
+    line-height:1.08;
+    letter-spacing:-.01em;
+    margin-top:22px;
+    max-width:17ch;
+    position:relative;
+    z-index:2;
+    color:var(--white);
+  }
 
-        .contact-info {
-            background: #fff3cd;
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 4px solid #ffc107;
-        }
+  h1 .accent{ color:var(--crude); }
 
-        .contact-info p {
-            color: #856404;
-            margin-bottom: 8px;
-        }
+  .theme-line{
+    margin-top:14px;
+    color:var(--paper-dim);
+    font-family:var(--font-mono);
+    font-size:14px;
+    letter-spacing:.03em;
+    max-width:38ch;
+    position:relative;
+    z-index:2;
+  }
 
-        .contact-info strong {
-            color: #ff6b6b;
-            font-size: 18px;
-        }
+  .theme-line .sep{ color:var(--steel-line); margin:0 8px; }
 
-        .qr-section {
-            margin-top: 30px;
-            padding-top: 30px;
-            border-top: 2px solid #eee;
-        }
+  .hero-meta{
+    margin-top:26px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--paper-dim);
+    position:relative;
+    z-index:2;
+  }
 
-        .qr-section h2 {
-            color: #333;
-            margin-bottom: 15px;
-            font-size: 16px;
-        }
+  .pin-icon{ flex:0 0 auto; color:var(--crude); animation:pin-pulse 2.4s ease-in-out infinite; }
 
-        #qrcode {
-            display: flex;
-            justify-content: center;
-            margin: 15px 0;
-        }
+  @keyframes pin-pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.18); }
+  }
 
-        .qr-url {
-            font-size: 12px;
-            color: #999;
-            word-break: break-all;
-        }
-    </style>
+  .link-btn:active, .phone-link:active{ transform:scale(.97); }
+
+  @keyframes pulse-dot{
+    0%,100%{ opacity:1; }
+    50%{ opacity:.3; }
+  }
+
+  /* ================= PIPELINE / MAIN ================= */
+
+  .pipeline{
+    max-width:600px;
+    margin:0 auto;
+    padding:48px var(--pad-x) 64px;
+    position:relative;
+  }
+
+  .section-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--steel-line);
+    margin-bottom:28px;
+  }
+
+  .pipeline-track{
+    position:relative;
+  }
+
+  .pipeline-track::before{
+    content:"";
+    position:absolute;
+    left:25px;
+    top:26px;
+    bottom:26px;
+    width:2px;
+    background:linear-gradient(to bottom, var(--crude) 0%, var(--steel-line) 60%, var(--crude-dark) 100%);
+    opacity:.55;
+  }
+
+  .flow-dot{
+    position:absolute;
+    left:21px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--crude);
+    box-shadow:0 0 12px 3px rgba(61,155,219,.65);
+    display:none;
+  }
+
+  .node{
+    position:relative;
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+    margin-bottom:30px;
+  }
+
+  .node:last-child{ margin-bottom:0; }
+
+  .valve{
+    flex:0 0 52px;
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:var(--panel);
+    border:2px solid var(--steel-line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:11px;
+    letter-spacing:.02em;
+    color:var(--white);
+    position:relative;
+    z-index:1;
+  }
+
+  .valve svg{ width:20px; height:20px; }
+
+  .valve-accent{
+    border-color:var(--crude);
+    background:var(--crude-dark);
+    color:var(--white);
+  }
+
+  .node-body{
+    flex:1;
+    padding-top:4px;
+    background:var(--panel);
+    border:1px solid var(--steel-line);
+    border-radius:10px;
+    padding:16px 18px;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+
+  .node:hover .node-body{
+    transform:translateY(-3px);
+    border-color:var(--crude);
+    box-shadow:0 8px 24px -8px rgba(61,155,219,.35);
+  }
+
+  .node:hover .valve{
+    border-color:var(--crude);
+    transform:scale(1.06);
+  }
+
+  .node-body h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--paper);
+  }
+
+  .node-body p{
+    margin-top:5px;
+    font-size:14px;
+    color:var(--paper-dim);
+    line-height:1.5;
+  }
+
+  .link-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:13px;
+    padding:10px 16px;
+    background:var(--h2-teal);
+    color:var(--ink);
+    border-radius:7px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    font-weight:600;
+    text-decoration:none;
+    transition:background .2s ease, transform .2s ease, color .2s ease;
+  }
+
+  .link-btn svg{ transition:transform .2s ease; }
+  .link-btn:hover{ background:var(--crude); color:var(--white); transform:translateY(-2px); }
+  .link-btn:hover svg{ transform:translateX(3px); }
+  .link-btn:focus-visible{ outline:2px solid var(--crude); outline-offset:3px; }
+
+  .phone-link{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-top:13px;
+    padding:17px;
+    background:var(--crude-dark);
+    color:var(--white);
+    border-radius:9px;
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:21px;
+    letter-spacing:.03em;
+    text-decoration:none;
+    transition:background .2s ease, transform .2s ease;
+  }
+
+  .phone-link:hover{ background:var(--crude); transform:translateY(-2px); }
+  .phone-link:focus-visible{ outline:2px solid var(--crude); outline-offset:3px; }
+
+  .hint{
+    text-align:center;
+    margin-top:9px;
+    font-size:12px;
+    color:var(--paper-dim);
+    font-family:var(--font-mono);
+  }
+footer{
+    text-align:center;
+    padding:28px var(--pad-x) 40px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    color:#5C7C92;
+  }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(18px) scale(.98); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  @keyframes flow-travel{
+    0%{ top:0; opacity:0; }
+    8%{ opacity:1; }
+    92%{ opacity:1; }
+    100%{ top:calc(100% - 10px); opacity:0; }
+  }
+
+  .valve{ transition:transform .25s ease, border-color .25s ease; }
+
+  @media (prefers-reduced-motion:no-preference){
+    .eyebrow-row{ opacity:0; animation:fadeUp .6s ease forwards; }
+    h1{ opacity:0; animation:fadeUp .6s ease .08s forwards; }
+    .theme-line{ opacity:0; animation:fadeUp .6s ease .16s forwards; }
+    .hero-meta{ opacity:0; animation:fadeUp .6s ease .24s forwards; }
+
+    .node{ opacity:0; animation:fadeUp .55s cubic-bezier(.2,.7,.3,1) forwards; }
+    .node:nth-of-type(1){ animation-delay:.4s; }
+    .node:nth-of-type(2){ animation-delay:.52s; }
+    .node:nth-of-type(3){ animation-delay:.64s; }
+    .node:nth-of-type(4){ animation-delay:.76s; }
+
+    .flow-dot{ display:block; animation:flow-travel 7s linear infinite; }
+  }
+
+
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>🌐 1er Séminaire National</h1>
-        <p class="subtitle">Transport, Stockage des Hydrocarbures, Hydrogène et Réhabilitation des pipelines</p>
 
-        <div class="location">
-            <strong>📍 Hôtel PLAZA de Boumerdès</strong>
-        </div>
+  <header class="hero">
 
-        <div class="buttons-grid">
-            <a href="https://maps.google.com/?q=QF8F%2B4V3" target="_blank" class="btn btn-location">
-                <span class="btn-icon">🗺️</span>
-                <span class="btn-text">Voir la localisation</span>
-            </a>
-
-            <a href="https://drive.google.com/file/d/1bLq56Uktq-GbcdIOYp5CiKMU_FEh0NHe/view?usp=sharing" target="_blank" class="btn btn-flyer">
-                <span class="btn-icon">📄</span>
-                <span class="btn-text">Télécharger le dépliant</span>
-            </a>
-
-            <a href="https://drive.google.com/file/d/1pFiMQ_9avpjxXHw7CXVbqwWt5pa2ivvZ/view?usp=sharing" target="_blank" class="btn btn-program">
-                <span class="btn-icon">📋</span>
-                <span class="btn-text">Programme du séminaire</span>
-            </a>
-
-            <button class="btn btn-contact" onclick="contactus()">
-                <span class="btn-icon">☎️</span>
-                <span class="btn-text">Nous contacter</span>
-            </button>
-        </div>
-
-        <div class="contact-info">
-            <p>Pour plus d'information :</p>
-            <strong id="phone">0550562210</strong>
-            <p style="margin-top: 8px; font-size: 12px;">Cliquez sur le bouton ci-dessus pour appeler</p>
-        </div>
-
-        <div class="qr-section">
-            <h2>📱 Scannez ce QR Code</h2>
-            <div id="qrcode"></div>
-        </div>
+    <div class="eyebrow-row">
+      <span class="eyebrow"><span class="dot"></span>1ᵉʳ Séminaire National</span>
+      <span class="ref-code">SNTH·26</span>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script>
-        function contactus() {
-            const phone = '0550562210';
-            window.location.href = `tel:${phone}`;
-        }
+    <h1>Transport &amp; Stockage des <span class="accent">Hydrocarbures</span></h1>
 
-        // Générer le QR Code
-        window.addEventListener('load', function() {
-            const pageUrl = window.location.href;
+    <p class="theme-line">Hydrogène<span class="sep">/</span>Réhabilitation des pipelines</p>
 
-            // Créer le QR code
-            const qrcodeDiv = document.getElementById('qrcode');
-            qrcodeDiv.innerHTML = ''; // Nettoyer le contenu précédent
-            new QRCode(qrcodeDiv, {
-                text: pageUrl,
-                width: 200,
-                height: 200,
-                colorDark: "#667eea",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H
-            });
-        });
+    <p class="hero-meta">
+      <svg class="pin-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s7-7.58 7-12a7 7 0 1 0-14 0c0 4.42 7 12 7 12z"/>
+        <circle cx="12" cy="10" r="2.5"/>
+      </svg>
+      Hôtel Plaza · Boumerdès
+    </p>
+  </header>
 
-        // Redimensionner le QR code sur mobile
-        if (window.innerWidth < 480) {
-            document.querySelector('.container').style.padding = '20px';
-        }
-    </script>
+  <main class="pipeline">
+
+    <p class="section-label">Réseau d'information</p>
+
+    <div class="pipeline-track">
+
+      <div class="flow-dot" aria-hidden="true"></div>
+
+      <section class="node">
+        <span class="valve">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7.58 7-12a7 7 0 1 0-14 0c0 4.42 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        </span>
+        <div class="node-body">
+          <h2>Lieu</h2>
+          <p>Hôtel Plaza de Boumerdès</p>
+          <a class="link-btn" href="https://maps.google.com/?q=QF8F%2B4V3" target="_blank" rel="noopener">
+            Voir la localisation
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="node">
+        <span class="valve">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        </span>
+        <div class="node-body">
+          <h2>Dépliant</h2>
+          <p>Toutes les informations du séminaire en un document</p>
+          <a class="link-btn" href="https://drive.google.com/file/d/1bLq56Uktq-GbcdIOYp5CiKMU_FEh0NHe/view?usp=sharing" target="_blank" rel="noopener">
+            Télécharger le dépliant
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="node">
+        <span class="valve">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+        </span>
+        <div class="node-body">
+          <h2>Programme</h2>
+          <p>Sessions, intervenants et horaires</p>
+          <a class="link-btn" href="https://drive.google.com/file/d/1pFiMQ_9avpjxXHw7CXVbqwWt5pa2ivvZ/view?usp=sharing" target="_blank" rel="noopener">
+            Consulter le programme
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="node">
+        <span class="valve valve-accent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <div class="node-body" style="width:100%;">
+          <h2>Contact</h2>
+          <a class="phone-link" href="tel:0550562210">0550562210</a>
+          <p class="hint">Touchez pour appeler</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>Séminaire National · Hydrocarbures — Hydrogène — Pipelines · Boumerdès</footer>
 </body>
 </html>
